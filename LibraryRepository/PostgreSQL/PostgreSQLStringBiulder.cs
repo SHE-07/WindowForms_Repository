@@ -2,20 +2,17 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SQLRepository.LibraryRepository.PostgreSQL
 {
-    public class PostgreSQLStringBiulder : DbConnectionStringBuilder , IDbStringConnectionBuilder , IEventHandler
+    public class PostgreSQLStringBiulder : DbConnectionStringBuilder, IDbStringConnectionBuilder, IEventHandler
     {
-        private string name = "postgresql";
+        private string name = "postgres";
         private string Host = "localhost";
         private string userName = "postgres";
         private string userPassword = "0";
         private string port = "5432";
-      
+
         /// <summary>
         /// Свойсво отвечающие за получение и указание хоста
         /// </summary>
@@ -54,12 +51,12 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
         /// <summary>
         /// Свойство отвечающие за наименование БД
         /// </summary>
-        public string databasename 
-        { 
+        public string databasename
+        {
             get
             {
                 return name;
-            } 
+            }
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
@@ -82,7 +79,7 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
         public event EventHandler<Exception> EventWithException;
         public event EventHandler<List<string>> EventWithList;
 
-        public PostgreSQLStringBiulder(Dictionary<string,string> parametrs)
+        public PostgreSQLStringBiulder(Dictionary<string, string> parametrs)
         {
             this.name = parametrs["namedb"];
             this.Host = parametrs["host"];

@@ -2,9 +2,9 @@
 {
     public interface IDbStringConnectionBuilder
     {
-        string host { get; set;  }
+        string host { get; set; }
         string databasename { get; set; }
-       
+
 
     }
     /*

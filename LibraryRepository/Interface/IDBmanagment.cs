@@ -1,64 +1,66 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
-using System.Linq;
-using System.Text;
+﻿using System.Data;
 using System.Threading.Tasks;
 
 namespace SQLRepository.LibraryRepository
 {
-    public interface IDBmanagment 
+    public interface IDBmanagment
     {
+        /// <summary>
+        /// Получает шаблон документа из БД по его названию.
+        /// </summary>
+        byte[] GetDocumentTemplate(string templateName);
+
         /// <summary>
         /// Метод изменяет нынешнее подключение по ссылке , принимает на вход обьект для изменения и конструктор строки подключения 
         /// </summary>
-        /// <param name="dbConnection"></param>
-        /// <param name="dbConnectionStringBuilder"></param>
         void DbConnection();
+
         /// <summary>
-        /// Ассинхронная версия ВbConnection
+        /// Ассинхронная версия DbConnection
         /// </summary>
-        /// <param name="dbConnection"></param>
-        /// <param name="dbConnectionStringBuilder"></param>
-        /// <returns></returns>
         Task DbConnectionAsync();
+
         /// <summary>
         /// Метод выполняет функцию которая возвращает число
         /// </summary>
-        /// <param name="nameFan"></param>
-        /// <param name="parametrs"></param>
-        /// <returns></returns>
         int RequestFunction(string nameFan, string[] parametrs);
+
         /// <summary>
         /// Асихронная версия метода RequestFunction 
         /// </summary>
-        /// <param name="nameFan"></param>
-        /// <returns>Возвращает число,  является результатом запроса</returns>
+        /// <returns>Возвращает число, является результатом запроса</returns>
         Task<int> RequestFunction(string nameFan);
+
         /// <summary>
         /// Метод выполняет запрос на заполнение данными таблицу
         /// </summary>
-        /// <param name="dt"></param>
-        /// <param name="nameTableInDB"></param>
-        /// <param name="parametrs"></param>
-        void RequestExcetionForTable(ref DataTable dt, string nameTableInDB, string[] parametrs);
+        void RequestExcetionForTable(ref DataTable dt, string cmdText, string[] parametrs = null);
+
+        /// <summary>
+        /// Метод выполняет запрос на заполнение данными таблицу - асихронный
+        /// </summary>
+        Task<DataTable> RequestExcetionForTableAsync(DataTable dt, string cmdText, string[] parametrs = null);
 
         /// <summary>
         /// Метод принимает на вход текст, по которому будет производится замена, 
-        /// и массив параметров, элементы массива всталяются  в текст команды
+        /// и массив параметров, элементы массива всталяются в текст команды
         /// </summary>
-        /// <param name="textCmd"></param>
-        /// <param name="paramenrsList"></param>
-        /// <returns></returns>
         string InsertOfParametrs(string textCmd, string[] paramenrsList);
+
+        /// <summary>
+        /// Выполняет запрос без возврата данных (синхронно).
+        /// Используется для INSERT, UPDATE, DELETE.
+        /// </summary>
+        /// <param name="sql">SQL-запрос.</param>
+        /// <returns>Количество затронутых строк.</returns>
+        int ExecuteNonQuery(string sql);
+
+        /// <summary>
+        /// Выполняет запрос без возврата данных (асинхронно).
+        /// Используется для INSERT, UPDATE, DELETE.
+        /// </summary>
+        /// <param name="sql">SQL-запрос.</param>
+        /// <returns>Количество затронутых строк.</returns>
+        Task<int> ExecuteNonQueryAsync(string sql);
     }
-    /*
-     * 
-     *              "Host=localhost;    Port=5432;      Database=mydb;      Username=postgres;  Password=mysecretpassword"
-     *              "Server=localhost;                  Database=mydb;      User ID=sa;         Password=StrongPassword123;     TrustServerCertificate=True;"
-     *              
-     * 
-     * 
-     */
 }

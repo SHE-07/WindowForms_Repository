@@ -10,7 +10,7 @@ namespace SQLRepository.libraryException
         /// <summary>
         /// Поле названия ошибки
         /// </summary>
-        private string name = "NullParametersException"; 
+        private string name = "NullParametersException";
         /// <summary>
         /// Сообщение ошибки
         /// </summary>
