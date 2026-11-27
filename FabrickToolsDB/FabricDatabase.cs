@@ -1,5 +1,4 @@
-﻿using SQLRepository.LibraryRepository;
-using SQLRepository.LibraryRepository.Interface;
+﻿using SQLRepository.LibraryRepository.Interface;
 using SQLRepository.LibraryRepository.PostgreSQL;
 using System;
 using System.Collections.Generic;
@@ -28,7 +27,7 @@ namespace SQLRepository.FabrickToolsDB
 
             if (keyValuePairs == null)
             {
-                throw new ArgumentNullException("keyValuePairs - список с параметрами для командной строки пуст ");
+                throw new ArgumentNullException("Cписок с параметрами для командной строки пуст ");
 
             }
             switch (databaseType)

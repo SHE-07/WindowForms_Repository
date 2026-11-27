@@ -1,4 +1,5 @@
-﻿using SQLRepository.LibraryRepository.Interface;
+﻿using Npgsql;
+using SQLRepository.LibraryRepository.Interface;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -29,7 +30,6 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
             this.postgreSQLStringBiulder1 = postgreSQLStringBiulder;
             this.connection.ConnectionString = postgreSQLStringBiulder1.ToString();
         }
-
         /// <summary>
         /// Безопасное открытие соединения (с проверкой состояния)
         /// </summary>
@@ -39,6 +39,7 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
             {
                 throw new ArgumentNullException("connection свойство пустое !");
             }
+           
             try
             {
                 if (this.connection.State != ConnectionState.Open)

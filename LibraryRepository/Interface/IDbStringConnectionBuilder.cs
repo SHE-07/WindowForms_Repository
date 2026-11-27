@@ -1,4 +1,4 @@
-﻿namespace SQLRepository.LibraryRepository
+﻿namespace SQLRepository.LibraryRepository.Interface
 {
     public interface IDbStringConnectionBuilder
     {

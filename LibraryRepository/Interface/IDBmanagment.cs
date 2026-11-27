@@ -1,7 +1,7 @@
 ﻿using System.Data;
 using System.Threading.Tasks;
 
-namespace SQLRepository.LibraryRepository
+namespace SQLRepository.LibraryRepository.Interface
 {
     public interface IDBmanagment
     {
