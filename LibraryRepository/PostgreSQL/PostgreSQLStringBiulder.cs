@@ -12,7 +12,6 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
         private string userName = "postgres";
         private string userPassword = "0";
         private string port = "5432";
-
         /// <summary>
         /// Свойсво отвечающие за получение и указание хоста
         /// </summary>
@@ -30,7 +29,7 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
                 }
                 else
                 {
-                    throw new Exception("ХОСТ - Параметр является пустой или null строкой !");
+                    throw new Exception("Хост - Параметр является пустой или null строкой !");
                 }
             }
         }
@@ -75,10 +74,8 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
                 userPassword = value ?? string.Empty;
             }
         }
-
         public event EventHandler<Exception> EventWithException;
         public event EventHandler<List<string>> EventWithList;
-
         public PostgreSQLStringBiulder(Dictionary<string, string> parametrs)
         {
             this.name = parametrs["namedb"];
@@ -88,10 +85,6 @@ namespace SQLRepository.LibraryRepository.PostgreSQL
             this.port = parametrs["port"];
         }
         public PostgreSQLStringBiulder() { }
-
-
-
-
         public override string ToString()
         {
             return $"Host={this.Host};Port={this.port};Database={this.name};Username={this.userName};Password={this.userPassword}";
