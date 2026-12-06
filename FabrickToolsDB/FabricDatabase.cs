@@ -16,7 +16,12 @@ namespace SQLRepository.FabrickToolsDB
         /// <param name="databaseType"></param>
         /// <param name="keyValuePairs"></param>
         /// <exception cref="ArgumentNullException"></exception>
-        public static void GetDBmanagment( ref IDBmanagment bmanagment, ref IEventHandler handler, ref IDbStringConnectionBuilder connectionBuilder, string databaseType, Dictionary<string, string> keyValuePairs)
+        public static void GetDBmanagment( 
+            ref IDBmanagment bmanagment, 
+            ref IEventHandler handler, 
+            ref IDbStringConnectionBuilder connectionBuilder, 
+            string databaseType, 
+            Dictionary<string, string> keyValuePairs)
         {
             if (keyValuePairs.Equals(null))
             {

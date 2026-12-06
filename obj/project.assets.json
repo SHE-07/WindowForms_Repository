@@ -2158,11 +2158,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\учеба\\ТРПО\\Application\\WindowsForms_Repository\\SQLRepository\\SQLRepository.csproj",
+      "projectUniqueName": "D:\\учеба\\ТРПО\\ApplicationClient\\WindowsForms_Repository\\SQLRepository\\SQLRepository.csproj",
       "projectName": "Repository",
-      "projectPath": "D:\\учеба\\ТРПО\\Application\\WindowsForms_Repository\\SQLRepository\\SQLRepository.csproj",
+      "projectPath": "D:\\учеба\\ТРПО\\ApplicationClient\\WindowsForms_Repository\\SQLRepository\\SQLRepository.csproj",
       "packagesPath": "C:\\Users\\serbi\\.nuget\\packages\\",
-      "outputPath": "D:\\учеба\\ТРПО\\Application\\WindowsForms_Repository\\SQLRepository\\obj\\",
+      "outputPath": "D:\\учеба\\ТРПО\\ApplicationClient\\WindowsForms_Repository\\SQLRepository\\obj\\",
       "projectStyle": "PackageReference",
       "skipContentFileWrite": true,
       "UsingMicrosoftNETSdk": false,

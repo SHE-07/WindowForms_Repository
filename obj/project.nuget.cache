@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "HPj/bivxyko=",
+  "dgSpecHash": "iSNVxXNdxV8=",
   "success": true,
-  "projectFilePath": "D:\\учеба\\ТРПО\\Application\\WindowsForms_Repository\\SQLRepository\\SQLRepository.csproj",
+  "projectFilePath": "D:\\учеба\\ТРПО\\ApplicationClient\\WindowsForms_Repository\\SQLRepository\\SQLRepository.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\serbi\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
     "C:\\Users\\serbi\\.nuget\\packages\\microsoft.bcl.hashcode\\1.1.1\\microsoft.bcl.hashcode.1.1.1.nupkg.sha512",
